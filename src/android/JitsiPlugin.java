@@ -162,7 +162,7 @@ public class JitsiPlugin extends CordovaPlugin
                     .setRoom(roomId)
                     .setSubject(" ")
                     .setToken(token)
-                    .setAudioOnly(audioOnly)
+                    .setFeatureFlag("audio-only.enabled", audioOnly)
                     .setFeatureFlag("chat.enabled", true)
                     .setFeatureFlag("add-people.enabled", false)
                     .setFeatureFlag("invite.enabled", false)
@@ -181,7 +181,6 @@ public class JitsiPlugin extends CordovaPlugin
                     .setFeatureFlag("welcomepage.enabled", false)
                     .setFeatureFlag("help.enabled", false)
                     .setFeatureFlag("lobby-mode.enabled", false)
-                    .setFeatureFlag("server-url-change.enabled", false)
                     .setConfigOverride("requireDisplayName", false)
                     .setConfigOverride("disableModeratorIndicator", true)
                     .build();

@@ -1,5 +1,4 @@
 #import "JitsiPlugin.h"
-#import <JitsiMeetSDK/JitsiMeetConferenceOptions.h>
 
 @implementation JitsiPlugin
 {
