@@ -16,14 +16,19 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apache/cordova-ios.git", "8.0.0"..<"9.0.0"),
-        .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.1.1")
+        .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.1.1"),
+        // JitsiMeetSDK only declares `from: "2.2.12"`, but its binary is built against exactly 2.2.12
+        // (see its podspec). Newer Giphy releases changed the API and crash at launch with
+        // "Symbol not found", so pin it here. Update together with the JitsiMeetSDK version.
+        .package(url: "https://github.com/Giphy/giphy-ios-sdk", exact: "2.2.12")
     ],
     targets: [
         .target(
             name: "JitsiPlugin",
             dependencies: [
                 .product(name: "Cordova", package: "cordova-ios"),
-                .product(name: "JitsiMeetSDK", package: "jitsi-meet-ios-sdk-releases")
+                .product(name: "JitsiMeetSDK", package: "jitsi-meet-ios-sdk-releases"),
+                .product(name: "GiphyUISDK", package: "giphy-ios-sdk")
             ],
             path: "src/ios",
             publicHeadersPath: "."
