@@ -1,6 +1,6 @@
 {
   "name": "@seamlink/cordova-plugin-jitsi",
-  "version": "3.0.2",
+  "version": "3.1.0",
   "description": "\n       This is plugin for Jitsi Meet calling service!\n    ",
   "cordova": {
     "id": "@seamlink/cordova-plugin-jitsi",

@@ -6,6 +6,18 @@ repositories {
 	mavenCentral()
 	maven { url 'https://www.jitpack.io' }
 }
+
+// Native ABIs packaged with the app. Each ABI carries its own copy of the Jitsi native
+// libraries (WebRTC, React Native, Hermes), so only ARM is included by default.
+// Override with the Gradle property `jitsiAbiFilters` (comma separated, or `all`), e.g.
+//   cordova build android -- --gradleArg=-PjitsiAbiFilters=arm64-v8a,x86_64
+def jitsiAllAbis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
+def jitsiAbis = ['armeabi-v7a', 'arm64-v8a']
+if (project.hasProperty('jitsiAbiFilters')) {
+	def requested = project.property('jitsiAbiFilters').toString().trim()
+	jitsiAbis = requested == 'all' ? jitsiAllAbis : requested.split(',').collect { it.trim() }.findAll { it }
+}
+
 android {
 	compileSdkVersion 36
 
@@ -13,7 +25,7 @@ android {
 		minSdkVersion 26
 		targetSdkVersion 36
 		ndk {
-			abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			abiFilters(*jitsiAbis)
 		}
 	}
 
